@@ -3,7 +3,7 @@
 **Gemini 4 Sprints • AI for India**  
 Autonomous operations and anomaly-triage agent for India's fuel and EV forecourts.
 
-- **Standalone Live Website (Vercel):** Configured via [vercel.json](./vercel.json) serving [docs/](./docs)
+- **Standalone Live Website (Vercel):** https://pump-pulse-smoky.vercel.app/
 - **Project Report (Markdown):** [PROJECT_REPORT.md](./PROJECT_REPORT.md)
 - **Project Report (PDF):** [docs/PumpPulse_AI_Project_Report.pdf](./docs/PumpPulse_AI_Project_Report.pdf)
 
