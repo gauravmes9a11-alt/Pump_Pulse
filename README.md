@@ -3,7 +3,7 @@
 **Gemini 4 Sprints • AI for India**  
 Autonomous operations and anomaly-triage agent for India's fuel and EV forecourts.
 
-- **Standalone Live Website (GitHub Pages):** `https://gauravmes9a11-alt.github.io/Pump_Pulse/`
+- **Standalone Live Website (Vercel):** Configured via [vercel.json](./vercel.json) serving [docs/](./docs)
 - **Project Report (Markdown):** [PROJECT_REPORT.md](./PROJECT_REPORT.md)
 - **Project Report (PDF):** [docs/PumpPulse_AI_Project_Report.pdf](./docs/PumpPulse_AI_Project_Report.pdf)
 
@@ -48,7 +48,13 @@ Open `http://localhost:8080` in your browser.
 python -m pytest -v
 ```
 
-## Deploying to Cloud Run + Firestore
+## Deploying Standalone Website to Vercel
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `gauravmes9a11-alt/Pump_Pulse`.
+2. Vercel automatically reads [vercel.json](./vercel.json) (`outputDirectory: "docs"`, no build step required).
+3. Click **Deploy** — your standalone PumpPulse AI dashboard and downloadable PDF project report will go live immediately.
+
+## Deploying Backend to Cloud Run + Firestore
 
 ### Using Bash
 ```bash

@@ -62,7 +62,7 @@ Photos & SOPs    API (gemini-       Hydrogen / Neon   or HITL Supervisor
 | **Autonomous Scheduling** | Google Antigravity (`POST /api/health-check/run`) | Periodic forecourt sweeps across Bengaluru, Mumbai, Delhi NCR & Pune hubs |
 | **Backend & Streaming** | Python 3.11, FastAPI, Uvicorn, SSE (`/api/stream`) | REST API, multipart photo ingest, real-time Server-Sent Events |
 | **Persistence** | Cloud Firestore + Local JSON fallback (`app/storage.py`) | Stores incidents, work orders, and health-check sweep logs |
-| **Deployment** | Docker, Google Cloud Run (`deploy/`), GitHub Pages (`docs/`) | Containerized cloud service + standalone browser web app |
+| **Deployment** | Docker, Google Cloud Run (`deploy/`), Vercel (`vercel.json` → `docs/`) | Containerized cloud service + standalone browser web app |
 
 ---
 
@@ -93,11 +93,12 @@ Pump_Pulse/
 │   ├── simulator.py       # 4 Indian Mobility Hubs & 7 realistic fault/noise scenarios
 │   └── storage.py         # Firestore repository with automatic local JSON fallback
 ├── static/                # FastAPI-served live incident dashboard
-├── docs/                  # Standalone GitHub Pages website + downloadable PDF report
+├── docs/                  # Standalone Vercel website + downloadable PDF report
 ├── sops/                  # Indian fuel & EV forecourt SOP catalog
 ├── deploy/                # Cloud Run + Firestore scripts (deploy.ps1, deploy.sh, cloudbuild.yaml)
 ├── tests/                 # Automated pytest suite (pipeline, API, simulator)
 ├── Dockerfile             # Production container targeting Cloud Run PORT=8080
+├── vercel.json            # Vercel standalone static site configuration (outputDirectory: docs)
 ├── PROJECT_REPORT.md      # Full project report
 └── README.md              # Setup and deployment guide
 ```
@@ -119,8 +120,8 @@ Pump_Pulse/
 
 ## 7. Running & Deploying
 
-### Option A — Standalone Website (GitHub Pages)
-The `docs/` directory contains a zero-backend standalone browser version of the PumpPulse AI dashboard configured with `.github/workflows/pages.yml` for GitHub Pages deployment. It supports full 4-stage simulation, multimodal photo inspection, HITL supervisor approvals, `localStorage` persistence, and optional direct browser-side `GEMINI_API_KEY` calls.
+### Option A — Standalone Website (Vercel)
+The `docs/` directory contains a zero-backend standalone browser version of the PumpPulse AI dashboard configured via `vercel.json` (`outputDirectory: "docs"`). Import `gauravmes9a11-alt/Pump_Pulse` in Vercel and click **Deploy** to run full 4-stage simulation, multimodal photo inspection, HITL supervisor approvals, `localStorage` persistence, and optional direct browser-side `GEMINI_API_KEY` calls.
 
 ### Option B — Local Container / Python Server
 ```bash
