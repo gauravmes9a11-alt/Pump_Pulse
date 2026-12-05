@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PumpPulse AI — Standalone Forecourt Operations & Anomaly Triage</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <div class="eyebrow">GEMINI 4 SPRINTS • AI FOR INDIA</div>
+        <div class="brand-row">
+          <h1>PumpPulse AI</h1>
+          <span class="pill pill-live" id="sseBadge">● STANDALONE LIVE</span>
+          <span class="pill pill-mode" id="geminiModeBadge">SIMULATED GEMINI MODE</span>
+          <span class="pill pill-storage" id="storageBadge">BROWSER_LOCALSTORAGE</span>
+        </div>
+        <p class="subtitle">
+          Autonomous sub-second anomaly triage for India's fuel dispensers, ATG tanks &amp; EV fast-charging forecourts.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-teal" id="runSweepBtn">⚡ Run Antigravity Health Sweep</button>
+        <button class="btn btn-outline-light" id="toggleUploadBtn">📷 Custom Telemetry + Photo</button>
+        <button class="btn btn-outline-light" id="toggleSettingsBtn">🔑 Live Gemini Key</button>
+        <a class="btn btn-outline-light" href="./PumpPulse_AI_Project_Report.pdf" target="_blank" rel="noopener">📄 Project Report (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Gemini Key Drawer -->
+    <section class="card hidden" id="settingsDrawer">
+      <div class="card-header">
+        <div>
+          <h2>Optional Live Gemini API Connection</h2>
+          <p class="muted">Works standalone in Simulation Mode by default. Add a Gemini API key (held only in browser sessionStorage) to run live <code>gemini-decision-1</code>, <code>gemini-4-hydrogen</code> &amp; <code>gemini-4-neon</code> requests directly from the browser.</p>
+        </div>
+        <button class="btn btn-sm" id="closeSettingsBtn">Close</button>
+      </div>
+      <form id="settingsForm" class="upload-grid">
+        <label>Gemini API Key (optional)
+          <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+        </label>
+        <label>Confidence Guardrail Threshold
+          <input type="number" id="thresholdInput" step="0.01" min="0.50" max="0.99" value="0.82" />
+        </label>
+        <div class="span-2 form-actions">
+          <button type="button" class="btn" id="resetDemoBtn">Reset Demo Data</button>
+          <button type="submit" class="btn btn-teal">Save Settings</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4-Stage Workflow Banner -->
+    <section class="workflow-strip" aria-label="Autonomous 4-stage workflow">
+      <div class="stage-node">
+        <span class="stage-badge stage-01">01</span>
+        <div>
+          <div class="stage-title">Ingest</div>
+          <div class="stage-sub">Live telemetry, photos, SOPs</div>
+        </div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage-node">
+        <span class="stage-badge stage-02">02</span>
+        <div>
+          <div class="stage-title">Classify</div>
+          <div class="stage-sub">Gemini Decisions API triage</div>
+        </div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage-node">
+        <span class="stage-badge stage-03">03</span>
+        <div>
+          <div class="stage-title">Diagnose</div>
+          <div class="stage-sub">Gemini 4 Neon + Hydrogen</div>
+        </div>
+      </div>
+      <div class="stage-connector"></div>
+      <div class="stage-node">
+        <span class="stage-badge stage-04">04</span>
+        <div>
+          <div class="stage-title">Dispatch</div>
+          <div class="stage-sub">Auto work-order or HITL guardrail</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Events Triaged</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-foot">4 Indian forecourt hubs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Decisions API Latency</div>
+        <div class="kpi-value teal" id="kpiLatency">0 ms</div>
+        <div class="kpi-foot">Sub-second closed-set pass</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Noise Suppressed</div>
+        <div class="kpi-value" id="kpiNoise">0%</div>
+        <div class="kpi-foot">Eliminates manual log fatigue</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Awaiting Supervisor</div>
+        <div class="kpi-value amber" id="kpiHitl">0</div>
+        <div class="kpi-foot">HITL guardrail escalations</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Work Orders</div>
+        <div class="kpi-value" id="kpiWorkOrders">0</div>
+        <div class="kpi-foot">Auto &amp; approved dispatches</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Throughput Protected</div>
+        <div class="kpi-value teal" id="kpiRevenue">₹0/hr</div>
+        <div class="kpi-foot">Estimated downtime mitigated</div>
+      </div>
+    </section>
+
+    <!-- Multimodal Upload Drawer -->
+    <section class="card hidden" id="uploadDrawer">
+      <div class="card-header">
+        <div>
+          <h2>Multimodal Telemetry + Photo Ingest</h2>
+          <p class="muted">Attach a dispenser/charger inspection photo with telemetry JSON for Gemini 4 Neon + Decisions API triage.</p>
+        </div>
+        <button class="btn btn-sm" id="closeUploadBtn">Close</button>
+      </div>
+      <form id="uploadForm" class="upload-grid">
+        <label>Station
+          <select name="station_id" id="uploadStation">
+            <option value="BLR-IND-042">BLR-IND-042 — Indiranagar 100ft Mobility Hub (Bengaluru)</option>
+            <option value="MUM-WEH-108">MUM-WEH-108 — Bandra-Kurla Express Highway Plaza (Mumbai)</option>
+            <option value="DEL-NH48-019">DEL-NH48-019 — Gurugram NH-48 Superhub (Delhi NCR)</option>
+            <option value="PUN-EXP-073">PUN-EXP-073 — Lonavala Expressway Waypoint (Pune)</option>
+          </select>
+        </label>
+        <label>Asset ID
+          <input type="text" name="asset_id" value="MPD-02" required />
+        </label>
+        <label>Asset Type
+          <select name="asset_type">
+            <option value="FUEL_DISPENSER">FUEL_DISPENSER</option>
+            <option value="EV_CHARGER">EV_CHARGER</option>
+            <option value="ATG_TANK">ATG_TANK</option>
+          </select>
+        </label>
+        <label>Photo Inspection Note
+          <input type="text" name="photo_caption" placeholder="e.g., Wet hydrocarbon sheen near shear valve" />
+        </label>
+        <label class="span-2">Raw Telemetry Logs (one per line)
+          <textarea name="raw_logs" rows="2">WARN MPD-02 flow rate dropped to 12.1 LPM during peak evening queue</textarea>
+        </label>
+        <label>Metrics JSON
+          <textarea name="metrics_json" rows="2">{"flow_rate_lpm": 12.1, "line_pressure_bar": 1.2, "ambient_temp_c": 40.5}</textarea>
+        </label>
+        <label>Inspection Photo (optional)
+          <input type="file" name="photo" id="photoInput" accept="image/*" />
+        </label>
+        <div class="span-2 form-actions">
+          <button type="submit" class="btn btn-teal">Run 4-Stage Multimodal Triage</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Forecourt Simulator -->
+    <section class="card simulator-bar">
+      <div>
+        <h2>Live Forecourt Fault Simulator</h2>
+        <p class="muted">Inject realistic Indian fuel &amp; EV anomalies to observe sub-second Decisions API routing &amp; HITL guardrails.</p>
+      </div>
+      <div class="scenario-buttons" id="scenarioButtons"></div>
+    </section>
+
+    <!-- Station Network Health -->
+    <section class="stations-grid" id="stationsGrid"></section>
+
+    <!-- Main Incident Feed + 4-Stage Pipeline Inspector -->
+    <section class="workspace-grid">
+      <div class="card feed-panel">
+        <div class="card-header">
+          <div>
+            <h2>Incident &amp; Escalation Queue</h2>
+            <p class="muted">Click any incident to inspect full Decisions API + Gemini 4 trace.</p>
+          </div>
+          <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-filter="ALL">All</button>
+            <button class="filter-pill" data-filter="AWAITING_SUPERVISOR">HITL Escalated</button>
+            <button class="filter-pill" data-filter="DISPATCHED">Dispatched</button>
+            <button class="filter-pill" data-filter="SUPPRESSED">Noise</button>
+          </div>
+        </div>
+        <div class="incident-list" id="incidentList"></div>
+      </div>
+
+      <div class="card inspector-panel" id="inspectorPanel">
+        <div class="empty-state">Select an incident to inspect the 4-stage triage pipeline.</div>
+      </div>
+    </section>
+
+    <!-- Bottom Tabs: Work Orders & Antigravity Sweeps -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Dispatched Work Orders</h2>
+            <p class="muted">PESO &amp; EV high-voltage field tickets persisted locally in browser storage.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Work Order</th>
+                <th>Station / Asset</th>
+                <th>SOP</th>
+                <th>Assigned Team</th>
+                <th>Est. Fix</th>
+                <th>Approved By</th>
+              </tr>
+            </thead>
+            <tbody id="workOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Google Antigravity Health-Check Log</h2>
+            <p class="muted">Autonomous forecourt sweeps &amp; sub-second latency telemetry.</p>
+          </div>
+        </div>
+        <div class="sweep-list" id="sweepList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

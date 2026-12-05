@@ -3,6 +3,10 @@
 **Gemini 4 Sprints • AI for India**  
 Autonomous operations and anomaly-triage agent for India's fuel and EV forecourts.
 
+- **Standalone Live Website (GitHub Pages):** `https://gauravmes9a11-alt.github.io/Pump_Pulse/`
+- **Project Report (Markdown):** [PROJECT_REPORT.md](./PROJECT_REPORT.md)
+- **Project Report (PDF):** [docs/PumpPulse_AI_Project_Report.pdf](./docs/PumpPulse_AI_Project_Report.pdf)
+
 ## Overview
 
 PumpPulse AI eliminates **noisy telemetry** inspection overhead and **costly forecourt downtime** by running a sub-second, confidence-gated autonomous workflow:
