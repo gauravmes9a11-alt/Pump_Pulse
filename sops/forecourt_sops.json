@@ -1,0 +1,125 @@
+[
+  {
+    "sop_id": "SOP-FUEL-001",
+    "domain": "FUEL_DISPENSER",
+    "fault_category": "VAPOR_LOCK_OR_FLOW_DROP",
+    "title": "Fuel Dispenser Flow Drop & Vapor Lock Recovery",
+    "safety_critical": false,
+    "peso_reference": "OISD-STD-244 / PESO Dispensing Bay Protocol §4.2",
+    "symptoms": [
+      "flow_rate_lpm < 18 during active nozzle",
+      "line_pressure_bar drop > 0.6",
+      "high ambient forecourt temperature > 38C"
+    ],
+    "steps": [
+      "Pause nozzle authorization on affected MPD bay via POS controller.",
+      "Inspect submersible turbine pump (STP) sump pressure and inline strainer differential.",
+      "Bleed vapor trap and verify check-valve seating on petrol/E20 line.",
+      "Run 10L calibration test pass before reopening bay to customers."
+    ],
+    "estimated_fix_minutes": 25,
+    "required_parts": ["Inline mesh strainer gasket", "Vapor purge kit"]
+  },
+  {
+    "sop_id": "SOP-FUEL-002",
+    "domain": "FUEL_DISPENSER",
+    "fault_category": "HYDROCARBON_LEAK_OR_ESD",
+    "title": "Suspected Fuel Leak / Emergency Shutdown (ESD) Isolation",
+    "safety_critical": true,
+    "peso_reference": "PESO Petroleum Rules 2002 §116 / OISD-118",
+    "symptoms": [
+      "sump_vapor_ppm > 450",
+      "line_pressure_decay_alarm",
+      "visible sheen or wet coupling in dispenser photo"
+    ],
+    "steps": [
+      "IMMEDIATE: Trigger Emergency Shutdown (ESD) on forecourt island & isolate STP breaker.",
+      "Cordon 6-meter radius around dispenser bay; prohibit vehicle ignition and mobile phones.",
+      "Station supervisor must physically inspect shear valve and flexible hose coupling.",
+      "Do NOT re-energize dispenser until LEL meter reads 0% and supervisor signs clearance."
+    ],
+    "estimated_fix_minutes": 60,
+    "required_parts": ["Shear valve seal", "Breakaway coupling assembly"]
+  },
+  {
+    "sop_id": "SOP-ATG-003",
+    "domain": "ATG_TANK",
+    "fault_category": "ATG_WATER_INGRESS",
+    "title": "Underground Tank Water Ingress Mitigation",
+    "safety_critical": false,
+    "peso_reference": "OISD-STD-225 Underground Tank Integrity",
+    "symptoms": [
+      "water_level_mm > 15",
+      "sudden phase-separation risk in E20 petrol tank",
+      "post-monsoon tank pit moisture"
+    ],
+    "steps": [
+      "Verify ATG magnetostrictive probe reading with manual water-finding paste dipstick.",
+      "If water > 15 mm in E20/MS tank, temporarily lock linked dispensers to prevent vehicle stalling.",
+      "Schedule suction dewatering pump truck and inspect manhole chamber seals."
+    ],
+    "estimated_fix_minutes": 90,
+    "required_parts": ["Manhole gasket", "Water-finding paste", "Phase-separation test strip"]
+  },
+  {
+    "sop_id": "SOP-EV-004",
+    "domain": "EV_CHARGER",
+    "fault_category": "CCS2_CONNECTOR_OVERHEAT",
+    "title": "CCS2 Liquid-Cooled / High-Current Connector Thermal Derating",
+    "safety_critical": false,
+    "peso_reference": "IS 17017-23 / OCPP 2.0.1 Thermal Guardrail",
+    "symptoms": [
+      "connector_temp_c >= 78",
+      "ocpp_error = HighTemperature",
+      "derated charging power < 35% of rated 120kW"
+    ],
+    "steps": [
+      "Gracefully ramp down DC output current via OCPP SetChargingProfile.",
+      "Inspect CCS2 DC+ / DC- pins for carbon pitting, dust, or bent locking latch.",
+      "Verify chiller coolant flow rate and cabinet intake dust filters (common in Indian highway dust).",
+      "Run 5-minute 60A thermal soak test after cleaning/filter swap."
+    ],
+    "estimated_fix_minutes": 30,
+    "required_parts": ["Cabinet HEPA dust filter", "CCS2 pin contact cleaner"]
+  },
+  {
+    "sop_id": "SOP-EV-005",
+    "domain": "EV_CHARGER",
+    "fault_category": "IMD_GROUND_FAULT",
+    "title": "EV DC Charger Isolation Monitoring (IMD) Ground Fault Lockout",
+    "safety_critical": true,
+    "peso_reference": "CEA EV Safety Regulation 2023 / IEC 61851-23",
+    "symptoms": [
+      "isolation_resistance_kohm < 100",
+      "ocpp_error = GroundFailure",
+      "moisture ingress or frayed DC umbilical cable"
+    ],
+    "steps": [
+      "IMMEDIATE: Keep DC contactor locked open; do NOT reset fault remotely.",
+      "Station supervisor must inspect DC charging cable jacket and coupler boot for moisture or abrasion.",
+      "Perform 1000V DC megger insulation test with certified EV electrical technician.",
+      "Supervisor sign-off required before clearing OCPP Inoperative state."
+    ],
+    "estimated_fix_minutes": 75,
+    "required_parts": ["CCS2 cable assembly", "IMD module fuse"]
+  },
+  {
+    "sop_id": "SOP-NOISE-006",
+    "domain": "TELEMETRY_NOISE",
+    "fault_category": "TRANSIENT_LOG_SPIKE",
+    "title": "Transient POS / Sensor Chatter Suppression",
+    "safety_critical": false,
+    "peso_reference": "PumpPulse Telemetry Hygiene Standard §2.1",
+    "symptoms": [
+      "single-packet RS485 checksum retry",
+      "brief nozzle holster bounce < 400ms",
+      "voltage ripple within +/- 4% nominal"
+    ],
+    "steps": [
+      "Suppress alert from technician dispatch queue to prevent alert fatigue.",
+      "Log rolling telemetry counter; escalate only if recurrence exceeds 5 events in 10 minutes."
+    ],
+    "estimated_fix_minutes": 0,
+    "required_parts": []
+  }
+]
